@@ -1,0 +1,655 @@
+{
+  "meta": {
+    "title": "Segment Report Skill Bilingual Reproduction Guide",
+    "subtitle": "细分市场报告 Skill 中英文复现手册 | AI-Executable Workflow for Segment Report Generation",
+    "author": "Prepared from segment-report-docx SKILL.md and skill_tabled.md on 2026-04-17"
+  },
+  "sections": [
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "1. 文档用途 | Purpose"
+    },
+    {
+      "type": "paragraph",
+      "text": "中文：本手册把现有的 segment-report-docx skill 与附件中的细分市场分析规范整理成一份可直接交给 AI 使用的双语操作文档。English: This guide reorganizes the current segment-report-docx skill and the attached segmentation standard into a bilingual operating document that can be submitted to an AI directly."
+    },
+    {
+      "type": "paragraph",
+      "text": "中文：目标不是简单翻译 skill，而是让 AI 按固定步骤识别分析锚点、整理证据、构建候选细分市场、完成优先级判断，并最终生成可导出为 Word 的细分市场报告。English: The goal is not to translate the skill literally, but to help an AI follow a fixed sequence to identify the analytical anchor, organize evidence, build candidate segments, prioritize them, and generate a segment report that can be exported to Word."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "2. Skill定位与交付目标 | Skill Positioning and Deliverable"
+    },
+    {
+      "type": "table",
+      "title": "2.1 Skill Snapshot",
+      "headers": [
+        "Module",
+        "中文说明",
+        "English Guidance"
+      ],
+      "rows": [
+        [
+          "研究对象",
+          "默认研究对象为 Portable Fridge / Freezer；迁移到相邻品类时仍要保留同样的分析框架。",
+          "The default object is Portable Fridge / Freezer; adjacent categories may reuse the method only if the same analytical structure is preserved."
+        ],
+        [
+          "核心决策问题",
+          "判断是否进入、优先进入哪个细分市场、用什么产品和渠道切入、三年内如何形成竞争优势。",
+          "Core decisions include whether to enter, which segment to prioritize, what product and channel to use, and how to build advantage over three years."
+        ],
+        [
+          "方法骨架",
+          "先定义市场边界与分析锚点，再构建细分逻辑与候选市场，再做优先级判断，最后落到产品、渠道、定价、服务与风险动作。",
+          "The method starts with market boundary and analytical anchor, then builds segmentation logic and candidate markets, prioritizes them, and finally translates findings into product, channel, pricing, service, and risk actions."
+        ],
+        [
+          "强制要求",
+          "所有结论都要区分已知事实、合理推断、待验证假设；不能把假设写成事实。",
+          "All conclusions must distinguish known facts, reasoned inferences, and unverified assumptions; assumptions must never be written as facts."
+        ],
+        [
+          "最终交付物",
+          "最终交付应是一份结构完整、管理层可读、可导出为 .docx 的细分市场报告。",
+          "The final deliverable should be a complete, management-readable segment report that can be exported as a .docx file."
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "3. 复现前必须准备的输入 | Required Inputs Before Reproduction"
+    },
+    {
+      "type": "table",
+      "title": "3.1 Input Checklist",
+      "headers": [
+        "Input Type",
+        "中文要求",
+        "English Requirement"
+      ],
+      "rows": [
+        [
+          "市场基础盘资料",
+          "准备销量、保有量、区域分布、车型结构、政策或行业统计，用来回答市场范围和结构是什么。",
+          "Prepare sales, installed base, regional distribution, vehicle structure, policy, or industry statistics to define the market boundary and structure."
+        ],
+        [
+          "量化研究资料",
+          "准备问卷、交叉分析、价格敏感度、需求频率、购买障碍，用来解释广谱行为分布。",
+          "Prepare surveys, crosstabs, price sensitivity, usage frequency, and purchase barriers to explain broad behavioral patterns."
+        ],
+        [
+          "深访与场景观察",
+          "准备访谈、评论、用户案例、经销商反馈、场景记录，用来解释为什么会出现这些行为与痛点。",
+          "Prepare interviews, reviews, user cases, dealer feedback, and field observations to explain why those behaviors and pains exist."
+        ],
+        [
+          "业务与竞争资料",
+          "准备竞品结构、渠道信息、我方产品线、售后能力和战略目标，用来做竞争地位与落地动作判断。",
+          "Prepare competitor structure, channel information, current product line, service capability, and strategic goals to judge competitive position and execution actions."
+        ],
+        [
+          "假设管理",
+          "显式列出不确定口径、缺失数据和待验证假设，避免在后续报告中造成伪确定性。",
+          "Explicitly list uncertain definitions, missing data, and assumptions to avoid false certainty in the final report."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "中文：最推荐的证据组合是基础盘层 + 广谱行为层 + 深访解释层三层并用。English: The recommended minimum evidence mix is to use the base layer, broad behavior layer, and interview-explanation layer together."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "4. AI复现总流程 | End-to-End AI Workflow"
+    },
+    {
+      "type": "table",
+      "title": "4.1 Workflow Map",
+      "headers": [
+        "Step",
+        "Goal",
+        "Ask AI to Produce",
+        "Primary Evidence"
+      ],
+      "rows": [
+        [
+          "Step 1",
+          "识别分析锚点与切分轴 | Identify analytical anchor and segmentation axes",
+          "主切分轴、辅助切分轴、排除项、事实/推断/假设标注",
+          "研究任务说明、产品范围、区域范围"
+        ],
+        [
+          "Step 2",
+          "归一化证据 | Normalize evidence",
+          "三层证据清单、缺口列表、补证优先级",
+          "基础盘、问卷、访谈、竞品资料"
+        ],
+        [
+          "Step 3",
+          "构建候选细分市场 | Build candidate segments",
+          "候选细分市场总览表、命名逻辑、进入下一轮建议",
+          "任务、场景、用户、价格带、渠道"
+        ],
+        [
+          "Step 4",
+          "形成市场概况与报告骨架 | Build market overview and report skeleton",
+          "执行摘要、市场概况、章节大纲、关键表格清单",
+          "步骤1到步骤3的输出"
+        ],
+        [
+          "Step 5",
+          "做优先级判断 | Prioritize segments",
+          "市场吸引力、竞争地位、财务评分表与决策表",
+          "候选细分市场、业务能力、财务约束"
+        ],
+        [
+          "Step 6",
+          "展开重点细分市场 | Deep dive priority segments",
+          "重点细分市场描述表、渠道结构、需求与痛点、产品包结构",
+          "优先级结果、用户与竞品证据"
+        ],
+        [
+          "Step 7",
+          "联动 KANO 与 $APPEALS | Run KANO and $APPEALS together",
+          "功能优先级、购买标准排序、竞品对比、改善动作",
+          "场景任务、属性表现、竞品基线"
+        ],
+        [
+          "Step 8",
+          "形成最终报告并导出 Word | Build final report and export to Word",
+          "结构化 payload、最终章节内容、Word 导出指令",
+          "全部上游输出"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "5. 分步骤提示词包 | Step-by-Step Prompt Pack"
+    },
+    {
+      "type": "paragraph",
+      "text": "中文：推荐按链式方式提交给 AI，每一步都把上一轮输出作为下一轮输入的一部分。English: Use prompt chaining. Feed the output of the previous step into the next step instead of asking for the whole report in one shot."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Step 1. 识别分析锚点 | Identify the Analytical Anchor"
+    },
+    {
+      "type": "paragraph",
+      "text": "中文提示词：请你担任细分市场研究负责人。研究对象固定为 [研究产品]，研究区域为 [地区]。请先不要写完整报告，而是先识别本次分析的锚点，包括人群、车型/载体、场景、任务、解决方案、渠道、价格带和安装约束。请给出主切分轴、辅助切分轴、暂不采用的变量，并分别标注已知事实、合理推断、待验证假设。"
+    },
+    {
+      "type": "paragraph",
+      "text": "English prompt: Act as the lead analyst for a segment study. The research object is [product] and the geography is [market]. Do not write the full report yet. First identify the analytical anchor, including user groups, vehicle or carrier type, scenarios, tasks, solution type, channel, price band, and installation constraints. Then propose the primary segmentation axis, secondary axes, excluded variables, and label each conclusion as known fact, reasoned inference, or assumption to be validated."
+    },
+    {
+      "type": "bullet_list",
+      "items": [
+        "预期输出 / Expected output: 分析锚点说明、主切分轴、辅助切分轴、排除项。",
+        "预期输出 / Expected output: 一页式事实、推断、假设清单。",
+        "预期输出 / Expected output: 对为什么这样切分的解释。"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Step 2. 归一化证据 | Normalize the Evidence"
+    },
+    {
+      "type": "paragraph",
+      "text": "中文提示词：基于以下资料，请按基础盘层、广谱行为层、深访解释层三层组织证据，并形成一份证据清单。每条证据请注明来源、适用范围、可支持的判断，以及目前还缺什么信息。请额外列出最需要补证的 3 到 5 个问题。资料如下：[在此粘贴数据、访谈、问卷、竞品资料]。"
+    },
+    {
+      "type": "paragraph",
+      "text": "English prompt: Based on the materials below, organize the evidence into three layers: base market layer, broad behavior layer, and interview-explanation layer. Build an evidence inventory showing source, scope, what judgment each item can support, and what is still missing. Also list the top 3 to 5 evidence gaps that should be validated next. Materials: [paste data, interviews, surveys, and competitor information here]."
+    },
+    {
+      "type": "bullet_list",
+      "items": [
+        "预期输出 / Expected output: 三层证据矩阵。",
+        "预期输出 / Expected output: 事实、推断、假设的边界说明。",
+        "预期输出 / Expected output: 缺口与补证优先级。"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Step 3. 构建候选细分市场 | Build Candidate Segments"
+    },
+    {
+      "type": "paragraph",
+      "text": "中文提示词：请根据已识别的主切分轴与证据，构建 5 到 8 个候选细分市场。每个细分市场的命名必须体现 谁 + 为什么买 + 关键购买标准 或 关键任务。请输出候选细分市场总览表，包括细分市场名称、关键用户、关键场景、关键任务、初步机会等级，以及是否进入下一轮。"
+    },
+    {
+      "type": "paragraph",
+      "text": "English prompt: Using the selected segmentation axes and the normalized evidence, build 5 to 8 candidate segments. Each segment name must show who buys, why they buy, and the key purchase criterion or task. Output a candidate segment overview table with segment name, core user, core scenario, core task, preliminary opportunity level, and whether it should move to the next round."
+    },
+    {
+      "type": "bullet_list",
+      "items": [
+        "预期输出 / Expected output: 候选细分市场总览表。",
+        "预期输出 / Expected output: 细分命名逻辑与边界解释。",
+        "预期输出 / Expected output: 候选市场的保留、合并、剔除建议。"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Step 4. 形成市场概况与报告骨架 | Build the Market Overview and Report Skeleton"
+    },
+    {
+      "type": "paragraph",
+      "text": "中文提示词：请基于前面的输出，先写一版执行摘要和市场概况，再给出完整报告大纲。报告至少应覆盖研究目标与边界、市场概况、细分逻辑与候选细分市场、重点细分市场描述、优先级判断、战略规划、产品落地、KANO、$APPEALS、风险与成功条件，并指出每一章最适合用哪种表格。"
+    },
+    {
+      "type": "paragraph",
+      "text": "English prompt: Based on the previous outputs, draft an executive summary and market overview first, then provide the full report outline. The outline should cover research objective and scope, market overview, segmentation logic and candidate segments, priority segment deep dives, prioritization, strategic planning, product implementation, KANO, $APPEALS, risks, and success conditions. For each chapter, specify the most appropriate table format."
+    },
+    {
+      "type": "bullet_list",
+      "items": [
+        "预期输出 / Expected output: 一页式执行摘要。",
+        "预期输出 / Expected output: 市场概况核心结论与机会窗口。",
+        "预期输出 / Expected output: 标准化章节结构与关键表格清单。"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Step 5. 做细分市场优先级判断 | Prioritize the Segments"
+    },
+    {
+      "type": "paragraph",
+      "text": "中文提示词：请对候选细分市场进行优先级判断，评分维度至少包括市场吸引力、竞争地位和财务可行性。请明确每个维度的权重、子项、评分依据和总分，并输出细分市场筛选评分表与细分市场决策表。最后明确优先发力市场、次优投入市场和暂不优先市场。"
+    },
+    {
+      "type": "paragraph",
+      "text": "English prompt: Prioritize the candidate segments using at least three dimensions: market attractiveness, competitive position, and financial feasibility. Define the weight, sub-criteria, scoring logic, and total score for each dimension, then output a segment screening scorecard and a segment decision table. Conclude with the primary segment, secondary segment, and deprioritized segment."
+    },
+    {
+      "type": "bullet_list",
+      "items": [
+        "预期输出 / Expected output: 评分维度、权重与依据。",
+        "预期输出 / Expected output: 细分市场筛选评分表。",
+        "预期输出 / Expected output: 最终决策与原因。"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Step 6. 展开重点细分市场 | Deep Dive the Priority Segments"
+    },
+    {
+      "type": "paragraph",
+      "text": "中文提示词：请对优先级最高的 2 到 4 个细分市场逐一展开，统一使用同一模板。每个细分市场至少写清定义、规模与增长、关键购买者、主要渠道、核心需求、业务痛点、主流价格带、主流品牌、主流产品包结构，以及我方份额与相对位置。优先用表格表达，再用不超过 4 条编号说明进行解释。"
+    },
+    {
+      "type": "paragraph",
+      "text": "English prompt: Expand the top 2 to 4 priority segments using one common template. For each segment, specify the definition, size and growth, key buyer, main channels, core needs, business pains, mainstream price band, leading brands, dominant product bundle, and our current share or relative position. Use tables first, then explain them with no more than four numbered insights."
+    },
+    {
+      "type": "bullet_list",
+      "items": [
+        "预期输出 / Expected output: 单个细分市场描述表。",
+        "预期输出 / Expected output: 关键需求、痛点、渠道和竞品结论。",
+        "预期输出 / Expected output: 每个重点细分市场的简短行动启示。"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Step 7. 联动 KANO 与 $APPEALS | Run KANO and $APPEALS Together"
+    },
+    {
+      "type": "paragraph",
+      "text": "中文提示词：请针对目标细分市场，以 Segment × 场景 × 属性 为单位做 KANO 判断，并至少给出 Must-be、Performance、Attractive、Indifferent 或 Reverse 的代表项。随后请用 $APPEALS 输出购买标准排序、用户关注点、竞品基线、我方现状分、目标分与改善动作。最后说明哪些功能值得投入、哪些能力决定购买转化、哪些属性不值得重投。"
+    },
+    {
+      "type": "paragraph",
+      "text": "English prompt: For the target segment, run KANO at the Segment x Scenario x Attribute level and identify representative Must-be, Performance, Attractive, and Indifferent or Reverse items. Then use $APPEALS to rank buying criteria, summarize user concerns, compare competitor baselines, score our current state, define target scores, and list improvement actions. Conclude with what is worth investing in, what determines purchase conversion, and which attributes should not receive heavy investment."
+    },
+    {
+      "type": "bullet_list",
+      "items": [
+        "预期输出 / Expected output: KANO 属性输出表。",
+        "预期输出 / Expected output: $APPEALS 评分表与改进前后变化表。",
+        "预期输出 / Expected output: 产品、渠道、营销、服务动作的优先级。"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Step 8. 形成最终报告与 Word 导出稿 | Assemble the Final Report and Word Export Payload"
+    },
+    {
+      "type": "paragraph",
+      "text": "中文提示词：请把前面所有输出整合成一份完整细分市场报告，并同时生成一个适用于 Word 渲染的结构化 payload。payload 至少包括 meta 和 sections 两层，sections 中只使用 heading、paragraph、bullet_list、table 四种 block 类型。报告必须包含封面、执行摘要、研究目标与边界、市场概况、细分逻辑、重点细分市场、优先级判断、战略规划、产品与商业落地、KANO、$APPEALS、风险与成功条件、附录。"
+    },
+    {
+      "type": "paragraph",
+      "text": "English prompt: Assemble all previous outputs into one complete segment report and also generate a structured payload for Word rendering. The payload must contain at least meta and sections. In sections, use only four block types: heading, paragraph, bullet_list, and table. The report must include a cover, executive summary, research objective and scope, market overview, segmentation logic, priority segments, prioritization, strategic planning, product and commercial actions, KANO, $APPEALS, risks and success conditions, and an appendix."
+    },
+    {
+      "type": "paragraph",
+      "text": "Word export command: python D:/Jackey/docs/superpowers/skills/segment-report-docx/scripts/build_report.py --input [structured_report.json] --output [final_report.docx] --style D:/Jackey/docs/superpowers/skills/segment-report-docx/assets/style_config.json"
+    },
+    {
+      "type": "bullet_list",
+      "items": [
+        "预期输出 / Expected output: 完整正文与结构化 payload。",
+        "预期输出 / Expected output: 至少一张核心对比表和一张评分表。",
+        "预期输出 / Expected output: 明确哪些内容是事实，哪些是推断或假设。"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "6. 标准报告结构 | Standard Report Structure"
+    },
+    {
+      "type": "table",
+      "title": "6.1 Recommended Chapter Flow",
+      "headers": [
+        "Chapter",
+        "中文章节名",
+        "English Chapter Name",
+        "Minimum Output"
+      ],
+      "rows": [
+        [
+          "1",
+          "封面",
+          "Cover",
+          "标题、副标题、作者、日期"
+        ],
+        [
+          "2",
+          "执行摘要",
+          "Executive Summary",
+          "核心结论、机会窗口、优先级与动作"
+        ],
+        [
+          "3",
+          "研究目标与边界",
+          "Research Objective and Scope",
+          "研究对象、区域、时间、纳入与排除口径"
+        ],
+        [
+          "4",
+          "市场概况",
+          "Market Overview",
+          "需求市场与成交市场概况、场景结构、替代方案"
+        ],
+        [
+          "5",
+          "细分逻辑与候选细分市场",
+          "Segmentation Logic and Candidate Segments",
+          "主切分轴、辅助切分轴、候选细分市场总览"
+        ],
+        [
+          "6",
+          "重点细分市场逐一描述",
+          "Priority Segment Profiles",
+          "每个重点细分市场的定义、需求、渠道、痛点、竞品"
+        ],
+        [
+          "7",
+          "细分市场筛选与优先级判断",
+          "Segment Prioritization",
+          "评分表、决策表、优先市场与原因"
+        ],
+        [
+          "8",
+          "目标细分市场战略规划",
+          "Target Segment Strategy",
+          "价值定位、三年目标、渠道策略、营销策略"
+        ],
+        [
+          "9",
+          "产品与商业落地建议",
+          "Product and Commercial Actions",
+          "产品地图、新产品定义、定价与服务动作"
+        ],
+        [
+          "10",
+          "KANO 分析",
+          "KANO Analysis",
+          "功能优先级、投入边界、风险提示"
+        ],
+        [
+          "11",
+          "$APPEALS 分析",
+          "$APPEALS Analysis",
+          "购买标准排序、竞品比较、目标提升动作"
+        ],
+        [
+          "12",
+          "风险与成功条件",
+          "Risks and Success Conditions",
+          "风险识别、防范措施、依赖关系、关键成功因素"
+        ],
+        [
+          "13",
+          "附录",
+          "Appendix",
+          "口径说明、数据来源、访谈摘要、评分底稿"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "7. 高频表格模块 | Core Table Modules"
+    },
+    {
+      "type": "table",
+      "title": "7.1 Reusable Tables",
+      "headers": [
+        "Table Module",
+        "中文用途",
+        "English Use Case"
+      ],
+      "rows": [
+        [
+          "市场概况总览表",
+          "用于快速定义市场规模、结构拆分、主要结论与来源。",
+          "Use it to define market size, structure split, key takeaways, and source base."
+        ],
+        [
+          "需求市场 / 成交市场双视角表",
+          "用于并列说明需求市场与成交市场的对象、指标与输出用途。",
+          "Use it to compare demand market and transaction market in one view."
+        ],
+        [
+          "主要载体与使用场景矩阵",
+          "用于把车型、空间位置、场景、任务和产品要求连接起来。",
+          "Use it to connect vehicle type, space position, scenario, task, and product requirement."
+        ],
+        [
+          "候选细分市场总览表",
+          "用于管理候选细分市场池，并给出进入下一轮的建议。",
+          "Use it to manage the candidate segment pool and decide which ones move forward."
+        ],
+        [
+          "单个细分市场描述表",
+          "用于统一展开重点细分市场，保持可横向比较。",
+          "Use it to describe each priority segment with one comparable template."
+        ],
+        [
+          "细分市场筛选评分表",
+          "用于承载市场吸引力、竞争地位、财务评分与权重。",
+          "Use it to store market attractiveness, competitive position, financial score, and weights."
+        ],
+        [
+          "细分市场决策表",
+          "用于汇总最终进入、次优进入与观察市场。",
+          "Use it to summarize enter, secondary, and watch-list decisions."
+        ],
+        [
+          "价值定位表",
+          "用于表达目标客户、需求、产品、替代对象和差异点。",
+          "Use it to define target customer, need, product, alternatives, and differentiators."
+        ],
+        [
+          "KANO 属性输出表",
+          "用于解释属性为何值得做或不值得重投。",
+          "Use it to explain why an attribute should be built, strengthened, or deprioritized."
+        ],
+        [
+          "$APPEALS 评分表",
+          "用于说明用户按什么买，以及我方和竞品差距在哪里。",
+          "Use it to show how customers buy and where we lag or lead versus competitors."
+        ],
+        [
+          "风险识别与防范表",
+          "用于把风险来源、预警信号和责任模块写清楚。",
+          "Use it to document risk source, warning signal, mitigation, and owner."
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "8. KANO 与 $APPEALS 联动规则 | Integrated KANO and $APPEALS Rules"
+    },
+    {
+      "type": "table",
+      "title": "8.1 Model Linkage",
+      "headers": [
+        "Stage",
+        "中文问题",
+        "English Question",
+        "Output"
+      ],
+      "rows": [
+        [
+          "Segment Definition",
+          "先确认是谁、在什么场景下、要完成什么任务。",
+          "First confirm who the user is, in what scenario, and what task must be completed.",
+          "目标细分市场定义"
+        ],
+        [
+          "KANO",
+          "什么是底线能力，什么是线性加分，什么是惊喜项，什么不值得投入。",
+          "What is a must-have, what scales satisfaction linearly, what is delightful, and what should not be heavily funded.",
+          "功能优先级与投入边界"
+        ],
+        [
+          "$APPEALS",
+          "用户最终按什么标准购买，我们和竞品差在哪里。",
+          "Which buying criteria drive conversion, and where do we differ from competitors.",
+          "购买标准排序与竞争诊断"
+        ],
+        [
+          "Business Translation",
+          "哪些动作应该落到产品、渠道、定价、营销和服务。",
+          "Which actions should be translated into product, channel, pricing, marketing, and service changes.",
+          "业务动作清单"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "中文：严禁只做 KANO 不做 $APPEALS，也严禁只做竞品评分不做 KANO。English: Never run KANO without $APPEALS, and never do a competitor scorecard without KANO."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "9. 宠物冰箱细分市场测试样例 | Pet Fridge Test Case"
+    },
+    {
+      "type": "paragraph",
+      "text": "中文：虽然原始规范默认产品对象是 Portable Fridge / Freezer，但这套方法也可以迁移到相邻品类。下面给出宠物冰箱细分市场的测试方式，用于验证 AI 是否真正理解了该 skill 的结构，而不是机械复述。English: The original standard defaults to Portable Fridge / Freezer, but the method can be adapted to adjacent categories. The pet fridge test below helps verify whether the AI truly understands the skill structure rather than merely repeating it."
+    },
+    {
+      "type": "table",
+      "title": "9.1 Example Adaptation",
+      "headers": [
+        "Item",
+        "Illustrative Chinese Framing",
+        "Illustrative English Framing"
+      ],
+      "rows": [
+        [
+          "研究对象",
+          "Portable Pet Fridge / Pet Travel Cooling Box，用于宠物食品、药品、鲜食与长途出行保鲜。",
+          "Portable Pet Fridge / Pet Travel Cooling Box for pet food, medication, fresh meals, and preservation during travel."
+        ],
+        [
+          "分析锚点",
+          "可从宠物家庭、车载出行场景、宠物鲜食任务、兽医或救助运输、价格带与安装约束切入。",
+          "Possible anchors include pet-owning households, in-car travel scenarios, fresh meal tasks, veterinary or rescue transport, price band, and installation constraints."
+        ],
+        [
+          "候选细分市场",
+          "例如日常通勤喂养型、周末自驾养宠家庭型、长途迁移与赛事型、专业宠物护理与医疗运输型。",
+          "Examples include daily commuting pet feeders, weekend road-trip pet families, long-distance relocation or event travel users, and professional pet care or medical transport."
+        ],
+        [
+          "重点判断问题",
+          "谁的需求频率最高，谁对温控稳定性最敏感，谁愿意为低噪音、易清洁、轻量化与可靠供电付费。",
+          "Key questions include who has the highest usage frequency, who is most sensitive to temperature stability, and who will pay for low noise, easy cleaning, low weight, and reliable power."
+        ],
+        [
+          "输出重点",
+          "需要特别补充宠物食品安全、气味控制、清洁维护、噪音影响与陪伴场景体验。",
+          "The output should explicitly address food safety, odor control, cleaning and maintenance, noise impact, and companion-travel experience."
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "宠物冰箱测试起始提示词 | Pet Fridge starter prompt: 请你将研究对象切换为 Portable Pet Fridge，并沿用细分市场 skill 的完整方法框架。先识别分析锚点和切分轴，再组织证据、构建候选细分市场、完成优先级判断，并最终输出可导出为 Word 的结构化报告。 / Switch the object to Portable Pet Fridge while keeping the full segment-report method. First identify the analytical anchor and segmentation axes, then organize evidence, build candidate segments, prioritize them, and finally output a structured report that can be exported to Word."
+    },
+    {
+      "type": "bullet_list",
+      "items": [
+        "测试时观察点 / What to check: AI 是否先做锚点识别，而不是直接写结论。",
+        "测试时观察点 / What to check: AI 是否区分事实、推断和假设。",
+        "测试时观察点 / What to check: AI 是否把 KANO 与 $APPEALS 结果落到产品和商业动作。"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "10. 最终质检清单 | Final QA Checklist"
+    },
+    {
+      "type": "bullet_list",
+      "items": [
+        "是否写清研究边界、时间口径、地区口径与排除项。 / Confirm the report defines scope, time frame, geography, and exclusions.",
+        "是否明确主切分轴，并解释为什么这样切分。 / Confirm the primary segmentation axis is explicit and justified.",
+        "是否同时使用基础盘、量化和深访三类证据。 / Confirm the report uses base, quantitative, and interview evidence together.",
+        "是否至少有一张候选细分市场总览表、一张评分表和一张决策表。 / Confirm there is at least one candidate segment table, one scorecard, and one decision table.",
+        "是否对重点细分市场给出了需求、痛点、渠道、竞品和产品包结构。 / Confirm each priority segment includes needs, pains, channels, competitors, and product bundle structure.",
+        "是否按 segment 做 KANO，而不是对全市场一刀切。 / Confirm KANO is run by segment rather than for the whole market in one pass.",
+        "是否给出了 $APPEALS 权重、竞品基线、现状分、目标分和改善动作。 / Confirm $APPEALS includes weights, competitor baseline, current score, target score, and improvement actions.",
+        "是否把结论落到产品、渠道、定价、营销、服务和风险控制。 / Confirm the findings are translated into product, channel, pricing, marketing, service, and risk actions.",
+        "最终 payload 是否只使用 heading、paragraph、bullet_list、table 四种 block。 / Confirm the final payload only uses heading, paragraph, bullet_list, and table blocks.",
+        "最终 Word 文件是否真实生成并可打开。 / Confirm the final Word file is generated and opens correctly."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "11. 使用建议 | Recommended Usage"
+    },
+    {
+      "type": "paragraph",
+      "text": "中文：实际使用时，建议把本手册作为流程卡使用，而不是一次性整段投喂。最佳做法是从 Step 1 开始，每完成一步就把 AI 输出和新增资料一并提交到下一步。English: In practice, use this guide as a process card rather than a single giant prompt. The best workflow is to start from Step 1 and pass each output, together with any new evidence, into the next step."
+    },
+    {
+      "type": "paragraph",
+      "text": "中文：如果目标是生成正式交付版，请让 AI 在最后一步同时输出正文和结构化 payload，然后用本地渲染脚本导出为 Word。English: If the goal is a formal deliverable, ask the AI in the last step to output both the report body and the structured payload, then export it to Word with the local rendering script."
+    }
+  ]
+}
