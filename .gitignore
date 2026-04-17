@@ -1,0 +1,5 @@
+.pytest_tmp/
+test_runs/
+__pycache__/
+*.pyc
+~$*.docx
